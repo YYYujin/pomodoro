@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#c0392b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="番茄钟">
+  <meta name="description" content="专注番茄钟 — 添加到主屏幕即可使用">
+  <title>番茄钟</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <h1 class="title">番茄钟</h1>
+      <p class="subtitle" id="phaseLabel">专注时间</p>
+    </header>
+
+    <main class="main">
+      <div class="timer-ring" id="timerRing" aria-hidden="true">
+        <svg class="ring-svg" viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
+          <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <div class="timer-display">
+          <span class="time" id="timeDisplay">25:00</span>
+          <span class="session" id="sessionInfo">第 1 个番茄</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn-primary" id="btnMain" aria-label="开始">开始</button>
+        <div class="controls-row">
+          <button type="button" class="btn btn-secondary" id="btnReset" aria-label="重置">重置</button>
+          <button type="button" class="btn btn-secondary" id="btnSkip" aria-label="跳过">跳过</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-value" id="todayCount">0</span>
+          <span class="stat-label">今日完成</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="totalCount">0</span>
+          <span class="stat-label">累计完成</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <button type="button" class="btn-link" id="btnSettings" aria-expanded="false">设置</button>
+    </footer>
+  </div>
+
+  <dialog class="settings-dialog" id="settingsDialog">
+    <form class="settings-form" id="settingsForm" method="dialog">
+      <h2>设置</h2>
+      <label>
+        <span>专注（分钟）</span>
+        <input type="number" id="focusMin" min="1" max="120" value="25" required>
+      </label>
+      <label>
+        <span>短休息（分钟）</span>
+        <input type="number" id="shortBreakMin" min="1" max="60" value="5" required>
+      </label>
+      <label>
+        <span>长休息（分钟）</span>
+        <input type="number" id="longBreakMin" min="1" max="60" value="15" required>
+      </label>
+      <label>
+        <span>几个番茄后长休息</span>
+        <input type="number" id="cyclesBeforeLong" min="1" max="10" value="4" required>
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="soundEnabled" checked>
+        <span>结束时播放提示音</span>
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="vibrateEnabled" checked>
+        <span>结束时震动</span>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" id="btnCancelSettings">取消</button>
+        <button type="submit" class="btn btn-primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
